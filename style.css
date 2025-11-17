@@ -1,0 +1,291 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Arial', cursive;
+    background: linear-gradient(135deg, #ffc3e6 0%, #ffb3d9 25%, #ffa6d5 50%, #ff99cc 75%, #ff8cbf 100%);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating hearts background */
+body::before {
+    content: '💕 🌸 🐰 🐱 ✨ 💖 🌺 🌼 💝 🦋';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 3rem;
+    opacity: 0.15;
+    animation: float 20s infinite;
+    pointer-events: none;
+    letter-spacing: 80px;
+    line-height: 150px;
+}
+
+body::after {
+    content: '🎀 🌷 💗 🐇 😺 🌟';
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 100%;
+    height: 100%;
+    font-size: 2.5rem;
+    opacity: 0.12;
+    animation: float 25s infinite reverse;
+    pointer-events: none;
+    letter-spacing: 100px;
+    line-height: 180px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    width: 100%;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 5px solid #ffb3e6;
+    position: relative;
+}
+
+.bunny, .cat {
+    font-size: 4rem;
+    animation: bounce 1s infinite;
+    display: inline-block;
+}
+
+.bunny {
+    animation-delay: 0s;
+}
+
+.cat {
+    animation-delay: 0.5s;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+h1 {
+    color: #ff1493;
+    font-size: 2.5rem;
+    margin: 30px 0;
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+}
+
+.question {
+    font-size: 2.2rem;
+}
+
+.button-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    font-family: 'Comic Sans MS', cursive;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: white;
+    position: relative;
+}
+
+.btn-no:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.btn-no.moving {
+    transition: all 0.3s ease;
+}
+
+.btn-next {
+    background: linear-gradient(135deg, #ff99cc, #ff66b2);
+    color: white;
+    margin-top: 30px;
+}
+
+.btn-next:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+}
+
+.cheer-message, .getwellsoon-message {
+    font-size: 3rem;
+    color: #ff1493;
+    animation: pulse 1s infinite;
+    text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.4);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.getwellsoon-message {
+    font-size: 2rem;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.final-screen {
+    padding: 60px 40px;
+}
+
+.final-message h2 {
+    font-size: 2rem;
+    color: #ff1493;
+    margin-bottom: 20px;
+}
+
+.final-message p {
+    font-size: 1.5rem;
+    color: #ff69b4;
+    margin: 15px 0;
+}
+
+.final-message h3 {
+    font-size: 2.5rem;
+    color: #ff1493;
+    margin-top: 30px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+
+/* Love Explosion */
+.love-explosion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: explode 2s ease-out forwards;
+    opacity: 1;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Flower explosion for stress answer */
+.flower {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: explode 2s ease-out forwards;
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 20px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+    
+    .cheer-message, .getwellsoon-message {
+        font-size: 2rem;
+    }
+    
+    .final-message h2 {
+        font-size: 1.5rem;
+    }
+    
+    .final-message p {
+        font-size: 1.2rem;
+    }
+}
